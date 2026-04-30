@@ -257,15 +257,7 @@ export default function App() {
               className="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
               onError={(e) => {
                 const img = e.target as HTMLImageElement;
-                if (!img.getAttribute('data-retried')) {
-                  img.setAttribute('data-retried', '1');
-                  img.src = '/1000086292.png';
-                } else if (img.getAttribute('data-retried') === '1') {
-                   img.setAttribute('data-retried', '2');
-                   img.src = '/1000086292.png';
-                } else {
-                   img.src = '/1000086292.png';
-                }
+                img.src = 'https://images.pxhere.com/photos/b3/ef/dark_portrait_man_face_eyewear_male_glasses_adult-1188331.jpg!d';
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-black/60 via-transparent to-transparent pointer-events-none" />
