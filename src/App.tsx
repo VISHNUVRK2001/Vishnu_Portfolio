@@ -171,7 +171,7 @@ export default function App() {
     try {
       // Using Web3Forms - A reliable free service for contact forms
       const formData = new FormData();
-      formData.append("access_key", "738d2f6f-8705-4f40-97b7-5ea06bd3df46"); // This is a public access key
+      formData.append("access_key", "027d6567-af28-4ae7-89ce-c897e4111cc5"); // This is a public access key
       formData.append("name", data.name);
       formData.append("email", data.email);
       formData.append("message", data.message);
