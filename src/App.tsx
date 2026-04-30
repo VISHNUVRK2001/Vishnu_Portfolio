@@ -386,8 +386,8 @@ export default function App() {
       <footer className="py-20 px-8 border-t border-white/5 text-center space-y-6">
         <p className="text-[10px] font-black uppercase tracking-[0.8em] text-white/10">VISHNU RADHAKRISHNAN • BENGALURU • SOFTWARE ENGINEER</p>
         <div className="flex justify-center gap-8 opacity-40 hover:opacity-100 transition-opacity">
-           <a href="https://github.com/Vishnuradhakrishnan2001" target="_blank" rel="noreferrer" className="hover:text-[#82a43a]"><Github /></a>
-           <a href="#" className="hover:text-[#82a43a]"><Linkedin /></a>
+           <a href="https://github.com/VISHNUVRK2001" target="_blank" rel="noreferrer" className="hover:text-[#82a43a]"><Github /></a>
+           <a href="https://www.linkedin.com/in/vishnurk01/" className="hover:text-[#82a43a]"><Linkedin /></a>
         </div>
       </footer>
     </div>
