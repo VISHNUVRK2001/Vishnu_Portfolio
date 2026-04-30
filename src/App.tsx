@@ -251,7 +251,7 @@ export default function App() {
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1.2 }}
-              src="1000086292.png" 
+              src="/1000086292.png" 
               alt="Vishnu Radhakrishnan" 
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
@@ -259,12 +259,12 @@ export default function App() {
                 const img = e.target as HTMLImageElement;
                 if (!img.getAttribute('data-retried')) {
                   img.setAttribute('data-retried', '1');
-                  img.src = '1000086292.png';
+                  img.src = '/1000086292.png';
                 } else if (img.getAttribute('data-retried') === '1') {
                    img.setAttribute('data-retried', '2');
-                   img.src = '1000086292.png';
+                   img.src = '/1000086292.png';
                 } else {
-                   img.src = '1000086292.png';
+                   img.src = '/1000086292.png';
                 }
               }}
             />
