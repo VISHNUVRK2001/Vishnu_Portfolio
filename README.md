@@ -1,20 +1,34 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Vishnu Radhakrishnan | Full Stack Developer Portfolio
 
-# Run and deploy your AI Studio app
+A minimalist, high-performance portfolio website designed to showcase my software engineering journey and technical expertise. Built with a focus on smooth user experience, clean aesthetics, and modern web standards.
 
-This contains everything you need to run your app locally.
+🌐 **Live Demo:** [vishnurk.online](https://vishnurk.online)
 
-View your app in AI Studio: https://ai.studio/apps/9155762b-47ab-495d-bead-a6e3d2fff34a
+## 🚀 Key Features
 
-## Run Locally
+-   **Performance-First:** Developed using **Vite** for lightning-fast build times and optimized asset loading.
+-   **Immersive UI:** A sophisticated dark-themed interface utilizing **Tailwind CSS** for precise styling.
+-   **Fluid Animations:** Powered by **Framer Motion** for scroll-triggered reveals, smooth transitions, and interactive hover states.
+-   **Functional Contact System:** Real-time inquiry handling via **Web3Forms API** (No backend required).
+-   **Fully Responsive:** Seamlessly adapted for all screen sizes, from mobile devices to ultra-wide monitors.
+-   **Modern Typography:** Elegant use of "Inter" for a clean, professional aesthetic.
 
-**Prerequisites:**  Node.js
+## 🛠️ Built With
 
+-   **Frontend:** [React.js](https://reactjs.org/) (Functional Components & Hooks)
+-   **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+-   **Animation:** [Framer Motion](https://www.framer.com/motion/)
+-   **Icons:** [Lucide React](https://lucide.dev/)
+-   **Build Tool:** [Vite](https://vitejs.dev/)
+-   **Deployment:** [Vercel](https://vercel.com/)
+-   **Form Handling:** [Web3Forms](https://web3forms.com/)
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 📂 Project Structure
+
+- `src/components`: Reusable UI modules.
+- `src/App.tsx`: Main application logic and layout.
+- `public/`: Static assets including high-resolution imagery.
+
+## 📝 Contact
+
+Feel free to reach out for collaborations or inquiries through the contact form on my website or via email at [vishnuradhakrishnan2001@gmail.com](mailto:vishnuradhakrishnan2001@gmail.com).
