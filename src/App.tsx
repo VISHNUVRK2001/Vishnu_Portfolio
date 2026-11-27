@@ -32,6 +32,7 @@ import {
   Calendar,
   BookOpen,
   Download,
+  AlertCircle,
 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -646,11 +647,13 @@ export default function App() {
   });
 
   const [submitStatus, setSubmitStatus] = useState<{
-    status: 'idle' | 'success' | 'fallback';
+    status: 'idle' | 'success' | 'activation_needed' | 'fallback';
     message: string;
     mailToUrl?: string;
     whatsappUrl?: string;
+    rawMessage?: string;
   }>({ status: 'idle', message: '' });
+  const [copiedInquiry, setCopiedInquiry] = useState(false);
 
   const onSubmit = async (data: ContactForm) => {
     setSubmitStatus({ status: 'idle', message: '' });
@@ -661,16 +664,15 @@ export default function App() {
     );
     const mailToUrl = `mailto:vishnuradhakrishnan2001@gmail.com?subject=${emailSubject}&body=${emailBody}`;
     const whatsappText = encodeURIComponent(
-      `Hi Vishnu, I am ${data.name} (${data.email}). ${data.message}`
+      `Hi Vishnu, I am ${data.name} (${data.email}).\n\n${data.message}`
     );
     const whatsappUrl = `https://wa.me/917306178971?text=${whatsappText}`;
+    const rawMessage = `From: ${data.name} <${data.email}>\nSubject: Portfolio Inquiry\n\n${data.message}`;
 
-    let sentSuccessfully = false;
-
-    // 1. Try FormSubmit (direct to Vishnu's email, no API key needed)
+    // 1. Try FormSubmit (direct to Vishnu's email)
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
 
       const res = await fetch("https://formsubmit.co/ajax/vishnuradhakrishnan2001@gmail.com", {
         method: "POST",
@@ -688,62 +690,42 @@ export default function App() {
         signal: controller.signal
       });
       clearTimeout(timeoutId);
-      const resJson = await res.json();
-      if (res.ok || resJson.success === "true" || resJson.success === true) {
-        sentSuccessfully = true;
+
+      const resJson = await res.json().catch(() => null);
+
+      // Check strictly if FormSubmit confirmed delivery
+      if (resJson && (resJson.success === "true" || resJson.success === true)) {
+        setSubmitStatus({
+          status: 'success',
+          message: 'Your inquiry has been transmitted successfully to Vishnu (vishnuradhakrishnan2001@gmail.com)! I will respond promptly.'
+        });
+        reset();
+        return;
+      }
+
+      // Check if FormSubmit requires Vishnu's one-time email activation
+      if (resJson && typeof resJson.message === 'string' && resJson.message.toLowerCase().includes("activation")) {
+        setSubmitStatus({
+          status: 'activation_needed',
+          message: "Form activation is pending. FormSubmit has dispatched an activation email to vishnuradhakrishnan2001@gmail.com. Check your Inbox or Spam folder and click 'Activate Form' once.",
+          mailToUrl,
+          whatsappUrl,
+          rawMessage
+        });
+        return;
       }
     } catch {
-      // Fall through to secondary attempt
+      // Fall through to fallback
     }
 
-    // 2. Secondary fallback: Web3Forms with strict 4s timeout
-    if (!sentSuccessfully) {
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-        const formData = new FormData();
-        formData.append("access_key", "027d6567-af28-4ae7-89ce-c897e4111cc5");
-        formData.append("name", data.name);
-        formData.append("email", data.email);
-        formData.append("message", data.message);
-        formData.append("subject", `New Portfolio Inquiry from ${data.name}`);
-
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: formData,
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        const result = await response.json();
-        if (result.success) {
-          sentSuccessfully = true;
-        }
-      } catch {
-        // Fall through
-      }
-    }
-
-    if (sentSuccessfully) {
-      setSubmitStatus({
-        status: 'success',
-        message: 'Your inquiry has been transmitted successfully to Vishnu! I will respond promptly.'
-      });
-      reset();
-    } else {
-      // 3. Guaranteed immediate fallback: trigger mailto + show 1-click fallback buttons
-      setSubmitStatus({
-        status: 'fallback',
-        message: 'Browser network/ad-blocker prevented background delivery. Click below to send your pre-filled message instantly via your Email app or WhatsApp!',
-        mailToUrl,
-        whatsappUrl
-      });
-      try {
-        window.open(mailToUrl, '_blank');
-      } catch {
-        // Handled by visible UI buttons
-      }
-    }
+    // 2. Direct fallback
+    setSubmitStatus({
+      status: 'fallback',
+      message: 'Network connection or browser ad-blocker prevented background delivery. Click below to send your pre-filled inquiry immediately via Email or WhatsApp!',
+      mailToUrl,
+      whatsappUrl,
+      rawMessage
+    });
   };
 
   const filteredProjects = activeProjectTab === 'All' 
@@ -1837,14 +1819,80 @@ export default function App() {
 
               {/* Status Feedback Banner */}
               {submitStatus.status === 'success' && (
-                <div className="p-4 rounded-xl bg-[#82a43a]/15 border border-[#82a43a]/40 text-[#82a43a] flex items-start gap-3 text-xs font-mono">
-                  <Check className="w-4 h-4 shrink-0 mt-0.5" />
-                  <p className="leading-relaxed">{submitStatus.message}</p>
+                <div className="p-5 rounded-2xl bg-[#82a43a]/15 border border-[#82a43a]/40 text-[#82a43a] flex items-start gap-3 text-xs font-mono">
+                  <Check className="w-5 h-5 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="font-bold text-sm tracking-wide uppercase text-white">Inquiry Dispatched Successfully</p>
+                    <p className="leading-relaxed text-[#82a43a]">{submitStatus.message}</p>
+                  </div>
+                </div>
+              )}
+
+              {submitStatus.status === 'activation_needed' && (
+                <div className="p-6 rounded-2xl bg-amber-950/40 border-2 border-amber-500/50 space-y-4 text-xs font-mono shadow-[0_0_30px_rgba(245,158,11,0.15)]">
+                  <div className="flex items-start gap-3 text-amber-400">
+                    <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                    <div className="space-y-2">
+                      <p className="font-bold text-amber-300 text-sm tracking-wide uppercase">
+                        Action Required: One-Time Form Activation
+                      </p>
+                      <p className="leading-relaxed text-white/90 text-xs font-light">
+                        FormSubmit has dispatched a verification email titled <strong className="text-amber-300">"Action Required: Activate Form"</strong> to <strong className="text-white">vishnuradhakrishnan2001@gmail.com</strong>.
+                      </p>
+                      <p className="leading-relaxed text-amber-200/90 text-[11px]">
+                        👉 <strong>Please check your Gmail Inbox or Spam/Junk folder</strong> and click the <strong>"Activate Form"</strong> button once. From that moment forward, every visitor inquiry submitted here will land in your Gmail inbox immediately!
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-amber-500/20 space-y-2.5">
+                    <p className="text-[11px] text-white/70 font-sans">
+                      Send your inquiry right now via direct channels without waiting:
+                    </p>
+                    <div className="flex flex-wrap gap-2.5">
+                      {submitStatus.mailToUrl && (
+                        <a
+                          href={submitStatus.mailToUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-ref-solid inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono cursor-pointer"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>Send via Email App</span>
+                        </a>
+                      )}
+                      {submitStatus.whatsappUrl && (
+                        <a
+                          href={submitStatus.whatsappUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-black font-bold text-xs font-mono cursor-pointer transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)]"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>Send via WhatsApp (+91 7306178971)</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (submitStatus.rawMessage) {
+                            navigator.clipboard.writeText(submitStatus.rawMessage);
+                            setCopiedInquiry(true);
+                            setTimeout(() => setCopiedInquiry(false), 2500);
+                          }
+                        }}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-mono cursor-pointer transition-all"
+                      >
+                        {copiedInquiry ? <Check className="w-3.5 h-3.5 text-[#82a43a]" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>{copiedInquiry ? 'Copied to Clipboard' : 'Copy Inquiry Text'}</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               )}
 
               {submitStatus.status === 'fallback' && (
-                <div className="p-5 rounded-2xl bg-zinc-900 border border-white/20 space-y-4 text-xs font-mono">
+                <div className="p-6 rounded-2xl bg-zinc-900 border border-white/20 space-y-4 text-xs font-mono">
                   <div className="flex items-start gap-2.5 text-yellow-400">
                     <Send className="w-4 h-4 shrink-0 mt-0.5" />
                     <p className="leading-relaxed text-white/90">{submitStatus.message}</p>
@@ -1866,12 +1914,26 @@ export default function App() {
                         href={submitStatus.whatsappUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-600/30 hover:bg-green-600/50 border border-green-500/40 text-green-300 text-xs font-mono cursor-pointer transition-all"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-black font-bold text-xs font-mono cursor-pointer transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)]"
                       >
                         <Phone className="w-3.5 h-3.5" />
-                        <span>Send via WhatsApp</span>
+                        <span>Send via WhatsApp (+91 7306178971)</span>
                       </a>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (submitStatus.rawMessage) {
+                          navigator.clipboard.writeText(submitStatus.rawMessage);
+                          setCopiedInquiry(true);
+                          setTimeout(() => setCopiedInquiry(false), 2500);
+                        }
+                      }}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-mono cursor-pointer transition-all"
+                    >
+                      {copiedInquiry ? <Check className="w-3.5 h-3.5 text-[#82a43a]" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedInquiry ? 'Copied to Clipboard' : 'Copy Inquiry Text'}</span>
+                    </button>
                   </div>
                 </div>
               )}
