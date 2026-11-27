@@ -645,32 +645,104 @@ export default function App() {
     resolver: zodResolver(contactSchema)
   });
 
+  const [submitStatus, setSubmitStatus] = useState<{
+    status: 'idle' | 'success' | 'fallback';
+    message: string;
+    mailToUrl?: string;
+    whatsappUrl?: string;
+  }>({ status: 'idle', message: '' });
+
   const onSubmit = async (data: ContactForm) => {
+    setSubmitStatus({ status: 'idle', message: '' });
+
+    const emailSubject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
+    const emailBody = encodeURIComponent(
+      `Hi Vishnu,\n\nMy name is ${data.name} (${data.email}).\n\n${data.message}\n\n---\nSent via Portfolio Contact Form`
+    );
+    const mailToUrl = `mailto:vishnuradhakrishnan2001@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+    const whatsappText = encodeURIComponent(
+      `Hi Vishnu, I am ${data.name} (${data.email}). ${data.message}`
+    );
+    const whatsappUrl = `https://wa.me/917306178971?text=${whatsappText}`;
+
+    let sentSuccessfully = false;
+
+    // 1. Try FormSubmit (direct to Vishnu's email, no API key needed)
     try {
-      const formData = new FormData();
-      formData.append("access_key", "027d6567-af28-4ae7-89ce-c897e4111cc5");
-      formData.append("name", data.name);
-      formData.append("email", data.email);
-      formData.append("message", data.message);
-      formData.append("subject", "New Portfolio Inquiry from " + data.name);
-      formData.append("from_name", "Portfolio Visitor");
-      formData.append("to_email", "vishnuradhakrishnan2001@gmail.com");
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("https://formsubmit.co/ajax/vishnuradhakrishnan2001@gmail.com", {
         method: "POST",
-        body: formData
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          _subject: `New Portfolio Inquiry from ${data.name}`,
+          _captcha: "false"
+        }),
+        signal: controller.signal
       });
-
-      const result = await response.json();
-      if (result.success) {
-        alert('Enquiry sent successfully to Vishnu! I will get back to you soon.');
-        reset();
-      } else {
-        throw new Error('Web3Forms error');
+      clearTimeout(timeoutId);
+      const resJson = await res.json();
+      if (res.ok || resJson.success === "true" || resJson.success === true) {
+        sentSuccessfully = true;
       }
-    } catch (error) {
-      console.error('Submission error:', error);
-      alert('Failed to send inquiry. Please email me directly at vishnuradhakrishnan2001@gmail.com');
+    } catch {
+      // Fall through to secondary attempt
+    }
+
+    // 2. Secondary fallback: Web3Forms with strict 4s timeout
+    if (!sentSuccessfully) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+        const formData = new FormData();
+        formData.append("access_key", "027d6567-af28-4ae7-89ce-c897e4111cc5");
+        formData.append("name", data.name);
+        formData.append("email", data.email);
+        formData.append("message", data.message);
+        formData.append("subject", `New Portfolio Inquiry from ${data.name}`);
+
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData,
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        const result = await response.json();
+        if (result.success) {
+          sentSuccessfully = true;
+        }
+      } catch {
+        // Fall through
+      }
+    }
+
+    if (sentSuccessfully) {
+      setSubmitStatus({
+        status: 'success',
+        message: 'Your inquiry has been transmitted successfully to Vishnu! I will respond promptly.'
+      });
+      reset();
+    } else {
+      // 3. Guaranteed immediate fallback: trigger mailto + show 1-click fallback buttons
+      setSubmitStatus({
+        status: 'fallback',
+        message: 'Browser network/ad-blocker prevented background delivery. Click below to send your pre-filled message instantly via your Email app or WhatsApp!',
+        mailToUrl,
+        whatsappUrl
+      });
+      try {
+        window.open(mailToUrl, '_blank');
+      } catch {
+        // Handled by visible UI buttons
+      }
     }
   };
 
@@ -1762,6 +1834,47 @@ export default function App() {
                 />
                 {errors.message && <p className="text-[10px] text-red-500 font-bold uppercase">{errors.message.message}</p>}
               </div>
+
+              {/* Status Feedback Banner */}
+              {submitStatus.status === 'success' && (
+                <div className="p-4 rounded-xl bg-[#82a43a]/15 border border-[#82a43a]/40 text-[#82a43a] flex items-start gap-3 text-xs font-mono">
+                  <Check className="w-4 h-4 shrink-0 mt-0.5" />
+                  <p className="leading-relaxed">{submitStatus.message}</p>
+                </div>
+              )}
+
+              {submitStatus.status === 'fallback' && (
+                <div className="p-5 rounded-2xl bg-zinc-900 border border-white/20 space-y-4 text-xs font-mono">
+                  <div className="flex items-start gap-2.5 text-yellow-400">
+                    <Send className="w-4 h-4 shrink-0 mt-0.5" />
+                    <p className="leading-relaxed text-white/90">{submitStatus.message}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5 pt-1">
+                    {submitStatus.mailToUrl && (
+                      <a
+                        href={submitStatus.mailToUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-ref-solid inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono cursor-pointer"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Open in Email App</span>
+                      </a>
+                    )}
+                    {submitStatus.whatsappUrl && (
+                      <a
+                        href={submitStatus.whatsappUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-600/30 hover:bg-green-600/50 border border-green-500/40 text-green-300 text-xs font-mono cursor-pointer transition-all"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Send via WhatsApp</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
 
               <button 
                 type="submit" 
