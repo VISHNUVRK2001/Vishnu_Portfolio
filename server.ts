@@ -1,10 +1,31 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
+import net from "net";
+
+function checkPort(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const server = net.createServer();
+    server.once("error", () => resolve(false));
+    server.once("listening", () => {
+      server.close(() => resolve(true));
+    });
+    server.listen(port, "0.0.0.0");
+  });
+}
+
+async function getAvailablePort(startPort: number): Promise<number> {
+  let port = startPort;
+  while (!(await checkPort(port))) {
+    port++;
+  }
+  return port;
+}
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const defaultPort = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+  const PORT = await getAvailablePort(defaultPort);
 
   app.use(express.json());
 
