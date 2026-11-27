@@ -10,6 +10,7 @@ import {
   BarChart3, 
   Send,
   Terminal,
+  ExternalLink,
 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -32,15 +33,17 @@ const PROJECTS = [
     tech: ['MERN Stack', 'Socket.io', 'Redis'],
     logo: 'RC',
     logoBg: '#82a43a',
-    role: 'Full Stack Developer'
+    role: 'Full Stack Developer',
+    liveUrl: null
   },
   {
-    title: 'Paw Mart',
+    title: 'Pawmart',
     description: 'High-performance e-commerce engine for pet supplies featuring real-time inventory tracking and seamless checkout flows.',
     tech: ['React', 'Node.js', 'Stripe', 'MongoDB'],
     logo: 'PM',
     logoBg: '#ffffff',
-    role: 'Lead Developer'
+    role: 'Lead Developer',
+    liveUrl: 'https://pawmart-store-swart.vercel.app/'
   }
 ];
 
@@ -281,29 +284,64 @@ export default function App() {
                  <motion.div 
                    key={i}
                    whileHover={{ backgroundColor: 'rgba(130, 164, 58, 0.05)' }}
-                   className="p-8 md:p-16 space-y-8 md:space-y-10 transition-colors bg-black group"
+                   className="p-8 md:p-16 space-y-8 md:space-y-10 transition-colors bg-black group flex flex-col justify-between"
                  >
-                   <div className="flex justify-between items-start">
-                     <div className="transition-transform group-hover:scale-110">
-                        <div 
-                          className="w-16 h-16 flex items-center justify-center rounded-xl shadow-2xl relative overflow-hidden"
-                          style={{ backgroundColor: project.logoBg }}
-                        >
-                          <span className="text-black font-black text-2xl relative z-10">{project.logo}</span>
-                          <div className="absolute inset-0 opacity-10 bg-black/20" />
-                        </div>
+                   <div className="space-y-8 md:space-y-10">
+                     <div className="flex justify-between items-start">
+                       <div className="transition-transform group-hover:scale-110">
+                          <div 
+                            className="w-16 h-16 flex items-center justify-center rounded-xl shadow-2xl relative overflow-hidden"
+                            style={{ backgroundColor: project.logoBg }}
+                          >
+                            <span className="text-black font-black text-2xl relative z-10">{project.logo}</span>
+                            <div className="absolute inset-0 opacity-10 bg-black/20" />
+                          </div>
+                       </div>
+                       <span className="text-[10px] font-black text-white/20 tracking-[0.5em]">{project.role}</span>
                      </div>
-                     <span className="text-[10px] font-black text-white/20 tracking-[0.5em]">{project.role}</span>
+                     <div className="space-y-4">
+                       <h4 className="text-3xl md:text-4xl font-black uppercase tracking-tighter group-hover:text-[#82a43a] transition-colors">{project.title}</h4>
+                       <p className="text-white/50 leading-relaxed max-w-md font-light text-sm md:text-base">{project.description}</p>
+                     </div>
+                     <div className="flex flex-wrap gap-4">
+                       {project.tech.map(t => (
+                         <span key={t} className="text-[9px] font-black uppercase border border-white/10 px-3 py-1 text-white/30">{t}</span>
+                       ))}
+                     </div>
                    </div>
-                   <div className="space-y-4">
-                     <h4 className="text-3xl md:text-4xl font-black uppercase tracking-tighter group-hover:text-[#82a43a] transition-colors">{project.title}</h4>
-                     <p className="text-white/50 leading-relaxed max-w-md font-light text-sm md:text-base">{project.description}</p>
-                   </div>
-                   <div className="flex flex-wrap gap-4">
-                     {project.tech.map(t => (
-                       <span key={t} className="text-[9px] font-black uppercase border border-white/10 px-3 py-1 text-white/30">{t}</span>
-                     ))}
-                   </div>
+
+                   {project.liveUrl && (
+                     <div className="pt-6 sm:pt-8">
+                       <motion.a
+                         href={project.liveUrl}
+                         target="_blank"
+                         rel="noopener noreferrer"
+                         whileHover={{ scale: 1.03 }}
+                         whileTap={{ scale: 0.97 }}
+                         className="group/btn relative inline-flex items-center justify-between gap-4 w-full sm:w-auto px-6 py-4 rounded-xl bg-gradient-to-r from-[#82a43a] via-[#749633] to-[#82a43a] text-white font-black text-xs uppercase tracking-widest border border-[#a8cf4e]/60 shadow-[0_0_20px_rgba(130,164,58,0.45)] hover:shadow-[0_0_40px_rgba(130,164,58,0.85)] transition-all duration-300 overflow-hidden animate-attention-pulse cursor-pointer"
+                       >
+                         {/* Attention-seeking specular shimmer effect */}
+                         <div className="absolute inset-0 w-2/3 h-full bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none animate-shimmer-sweep" />
+
+                         {/* Glowing aura backdrop */}
+                         <div className="absolute -inset-1 bg-gradient-to-r from-[#82a43a] to-[#99c43d] opacity-40 blur-md group-hover/btn:opacity-75 transition-opacity pointer-events-none" />
+
+                         {/* Live Beacon */}
+                         <span className="relative flex items-center gap-3 z-10">
+                           <span className="relative flex h-3 w-3">
+                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
+                             <span className="relative inline-flex rounded-full h-3 w-3 bg-white shadow-[0_0_10px_#ffffff]" />
+                           </span>
+                           <span className="tracking-[0.2em] drop-shadow-sm">LIVE PREVIEW AVAILABLE</span>
+                         </span>
+
+                         {/* Action Arrow */}
+                         <span className="relative z-10 flex items-center justify-center w-7 h-7 rounded-lg bg-black/25 border border-white/20 group-hover/btn:bg-black/40 group-hover/btn:border-white/40 transition-colors">
+                           <ExternalLink className="w-4 h-4 text-white transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                         </span>
+                       </motion.a>
+                     </div>
+                   )}
                  </motion.div>
                ))}
              </div>
