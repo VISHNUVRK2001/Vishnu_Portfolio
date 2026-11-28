@@ -1051,14 +1051,36 @@ export default function App() {
           </div>
 
           <div className="w-full lg:w-2/5 h-[50vh] sm:h-[60vh] lg:h-screen lg:sticky lg:top-0 order-first lg:order-last bg-zinc-950 overflow-hidden group border-b lg:border-l border-white/10 relative">
-            <div className="absolute top-[84px] sm:top-24 lg:top-6 left-4 sm:left-6 z-20 pointer-events-none font-mono text-[9px] text-white/50 tracking-widest flex items-center gap-1">
-              <span className="text-[#82a43a] font-bold">+</span> CAM_01 // <span className="inline sm:hidden">VISHNU_RK</span><span className="hidden sm:inline">VISHNU_RADHAKRISHNAN</span>
+            {/* Desktop Top-Left HUD */}
+            <div className="hidden lg:flex absolute top-6 left-6 z-20 pointer-events-none font-mono text-[9px] text-white/50 tracking-widest items-center gap-1">
+              <span className="text-[#82a43a] font-bold">+</span> CAM_01 // VISHNU_RADHAKRISHNAN
             </div>
-            <div className="absolute top-[84px] sm:top-24 lg:top-6 right-4 sm:right-6 z-20 pointer-events-none font-mono text-[9px] text-[#82a43a] tracking-widest border border-[#82a43a]/40 bg-black/60 backdrop-blur px-2.5 py-1 rounded">
+
+            {/* Desktop Top-Right HUD Badge */}
+            <div className="hidden lg:block absolute top-6 right-6 z-20 pointer-events-none font-mono text-[9px] text-[#82a43a] tracking-widest border border-[#82a43a]/40 bg-black/60 backdrop-blur px-2.5 py-1 rounded">
               LTM_ENGINEER // DEV
             </div>
-            <div className="absolute bottom-6 left-6 z-20 pointer-events-none font-mono text-[9px] text-white/50 tracking-widest">
+
+            {/* Desktop Bottom-Left Telemetry */}
+            <div className="hidden lg:block absolute bottom-6 left-6 z-20 pointer-events-none font-mono text-[9px] text-white/50 tracking-widest">
               [ 12.9716° N, 77.5946° E ] // BANGALORE
+            </div>
+
+            {/* Mobile Bottom HUD Telemetry Strip - 100% Face & Header Clearance */}
+            <div className="lg:hidden absolute bottom-0 left-0 right-0 z-20 px-4 py-3 bg-gradient-to-t from-black via-black/85 to-transparent flex items-center justify-between font-mono text-[9px] tracking-wider pointer-events-none border-b border-white/5">
+              <div className="flex items-center gap-2 text-white/70">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#82a43a] opacity-80" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#82a43a]" />
+                </span>
+                <span className="text-white/90 font-bold">+ CAM_01</span>
+                <span className="text-white/30">//</span>
+                <span className="text-[#82a43a] font-bold">BLR</span>
+                <span className="text-white/40 hidden sm:inline">[12.9716° N, 77.5946° E]</span>
+              </div>
+              <div className="text-[#82a43a] border border-[#82a43a]/50 bg-black/80 backdrop-blur px-2.5 py-1 rounded text-[8px] tracking-widest font-bold shadow-[0_0_12px_rgba(130,164,58,0.25)]">
+                LTM_ENGINEER // DEV
+              </div>
             </div>
 
             <motion.img 
