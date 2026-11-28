@@ -1319,43 +1319,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Live Research Collaboration Platform Feature Banner */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 border border-[#82a43a]/40 shadow-[0_0_35px_rgba(130,164,58,0.12)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#82a43a]/15 border border-[#82a43a]/30 text-[#82a43a] text-[10px] font-mono tracking-widest uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#82a43a] animate-ping" />
-                  LIVE FULL-STACK PLATFORM
-                </div>
-                <h4 className="text-xl sm:text-2xl font-black uppercase text-white tracking-tight">
-                  Research Collab — Academic Collaboration & Submission Engine
-                </h4>
-                <p className="text-xs sm:text-sm text-white/60 font-light max-w-2xl leading-relaxed">
-                  Interactive multi-institution portal for administrators to publish research themes and researchers to submit findings, version manuscripts, and track peer approvals.
-                </p>
-              </div>
-
-              <motion.a
-                href="https://reactapp-chi-pink.vercel.app/login"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="group/btn relative inline-flex items-center justify-between gap-4 w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-[#82a43a] via-[#749633] to-[#82a43a] text-white font-black text-xs uppercase tracking-widest border border-[#a8cf4e]/60 shadow-[0_0_20px_rgba(130,164,58,0.45)] hover:shadow-[0_0_40px_rgba(130,164,58,0.85)] transition-all duration-300 overflow-hidden animate-attention-pulse cursor-pointer shrink-0"
-              >
-                <div className="absolute inset-0 w-2/3 h-full bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none animate-shimmer-sweep" />
-                <div className="absolute -inset-1 bg-gradient-to-r from-[#82a43a] to-[#99c43d] opacity-40 blur-md group-hover/btn:opacity-75 transition-opacity pointer-events-none" />
-
-                <span className="relative flex items-center gap-3 z-10">
-                  <span className="relative flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-white shadow-[0_0_10px_#ffffff]" />
-                  </span>
-                  <span className="tracking-[0.2em] drop-shadow-sm">LIVE PREVIEW AVAILABLE</span>
-                </span>
-
-                <span className="relative z-10 flex items-center justify-center w-7 h-7 rounded-lg bg-black/25 border border-white/20 group-hover/btn:bg-black/40 group-hover/btn:border-white/40 transition-colors">
-                  <ExternalLink className="w-4 h-4 text-white transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                </span>
-              </motion.a>
-            </div>
 
           </div>
         </section>
