@@ -196,7 +196,7 @@ const PROJECTS = [
     number: '07',
     title: 'Realtime Mask Detection',
     category: 'AI & Computer Vision',
-    timeline: 'OCT 2024 - NOV 2024',
+    timeline: 'Live Production',
     problem: 'Automating high-throughput safety compliance monitoring in healthcare and public facilities during health protocols.',
     solution: 'Computer vision pipeline detecting mask compliance in multi-person video streams in real-time with sub-50ms latency.',
     process: 'Trained CNN deep learning models with TensorFlow, streamed multi-threaded video feeds with OpenCV, and wrapped with Flask for browser monitoring.',
@@ -204,7 +204,8 @@ const PROJECTS = [
     logo: 'MD',
     logoBg: '#eab308',
     role: 'Computer Vision Engineer',
-    liveUrl: null,
+    liveUrl: 'https://real-time-face-mask-detection-mv18.onrender.com',
+    highlight: true,
   }
 ];
 
