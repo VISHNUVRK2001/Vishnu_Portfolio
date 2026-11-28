@@ -394,6 +394,188 @@ const CERTIFICATIONS = [
 ];
 
 // ==========================================
+// PORTFOLIO LOADER (CYBERNETIC BOOT SEQUENCE)
+// ==========================================
+
+const PortfolioLoader = ({ onComplete }: { onComplete: () => void }) => {
+  const [progress, setProgress] = useState(0);
+  const [statusText, setStatusText] = useState('BOOTSTRAPPING KERNEL // SYSTEM_V1.0.4');
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            onComplete();
+          }, 350);
+          return 100;
+        }
+
+        const jump = Math.floor(Math.random() * 8) + 3;
+        const next = Math.min(prev + jump, 100);
+
+        if (next < 25) {
+          setStatusText('BOOTSTRAPPING KERNEL // BANGALORE [12.9716° N, 77.5946° E]');
+        } else if (next < 50) {
+          setStatusText('CALIBRATING FULL-STACK SYSTEMS // LTIMINDTREE');
+        } else if (next < 75) {
+          setStatusText('SYNCING PATENT REGISTRY // GOVT OF INDIA GAZETTE');
+        } else if (next < 95) {
+          setStatusText("MOUNTING RESEARCH PAPER // ICSIE'25 PROCEEDINGS");
+        } else {
+          setStatusText('SYSTEM ONLINE // ACCESS GRANTED');
+        }
+
+        return next;
+      });
+    }, 45);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === ' ') {
+        setProgress(100);
+        setStatusText('SYSTEM ONLINE // ACCESS GRANTED');
+        setTimeout(onComplete, 120);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onComplete]);
+
+  const handleSkip = () => {
+    setProgress(100);
+    setStatusText('SYSTEM ONLINE // ACCESS GRANTED');
+    setTimeout(onComplete, 120);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 1 }}
+      exit={{ 
+        y: '-100%',
+        transition: { duration: 0.85, ease: [0.77, 0, 0.175, 1] }
+      }}
+      className="fixed inset-0 z-[9999] bg-black flex flex-col justify-between p-6 sm:p-12 md:p-16 select-none overflow-hidden font-mono"
+    >
+      {/* Background Matrix / Radar Ambience */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(130,164,58,0.14)_0%,transparent_65%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-35 pointer-events-none" />
+      
+      {/* Top Telemetry Header */}
+      <div className="relative z-10 flex justify-between items-center text-[10px] sm:text-xs text-white/40 tracking-widest uppercase">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#82a43a] animate-ping" />
+          <span className="text-white font-bold tracking-wider">VRK // OS</span>
+          <span className="hidden sm:inline text-white/30">• [ 12.9716° N, 77.5946° E ]</span>
+        </div>
+        <button
+          onClick={handleSkip}
+          className="px-3 py-1 rounded bg-white/5 hover:bg-[#82a43a]/20 border border-white/10 hover:border-[#82a43a]/50 text-white/60 hover:text-white transition-all cursor-pointer text-[10px] flex items-center gap-1.5"
+        >
+          <span>SKIP INTRO</span>
+          <span className="text-[#82a43a]">[ESC]</span>
+        </button>
+      </div>
+
+      {/* Central Visual Focus */}
+      <div className="relative z-10 my-auto flex flex-col items-center justify-center text-center space-y-8">
+        
+        {/* Futuristic Cyber Rings & Monogram */}
+        <div className="relative w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center">
+          {/* Outer Rotating Arc */}
+          <motion.div 
+            animate={{ rotate: 360 }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-0 rounded-full border border-dashed border-[#82a43a]/40"
+          />
+          {/* Inner Counter-Rotating Arc with Highlight Segment */}
+          <motion.div 
+            animate={{ rotate: -360 }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-2 rounded-full border-2 border-transparent border-t-[#82a43a] border-r-[#82a43a]/40 shadow-[0_0_20px_rgba(130,164,58,0.4)]"
+          />
+          {/* Pulse Ripple */}
+          <div className="absolute inset-4 rounded-full bg-[#82a43a]/5 animate-ping opacity-30" />
+
+          {/* Central Monogram Badge */}
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-zinc-950/90 border border-white/20 flex flex-col items-center justify-center shadow-[0_0_30px_rgba(130,164,58,0.25)] group">
+            {/* Cyber Corner Brackets */}
+            <span className="absolute top-1.5 left-1.5 text-[8px] text-[#82a43a] leading-none">┌</span>
+            <span className="absolute top-1.5 right-1.5 text-[8px] text-[#82a43a] leading-none">┐</span>
+            <span className="absolute bottom-1.5 left-1.5 text-[8px] text-[#82a43a] leading-none">└</span>
+            <span className="absolute bottom-1.5 right-1.5 text-[8px] text-[#82a43a] leading-none">┘</span>
+
+            <span className="text-xl sm:text-2xl font-black font-sans tracking-tight text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.6)]">
+              V<span className="text-[#82a43a]">RK</span>
+            </span>
+            <span className="text-[8px] tracking-[0.25em] text-[#82a43a] uppercase font-mono mt-0.5">
+              DEV // 2026
+            </span>
+          </div>
+        </div>
+
+        {/* Progress Display */}
+        <div className="space-y-4 w-full max-w-sm sm:max-w-md mx-auto">
+          {/* Big Digital Numbers */}
+          <div className="flex justify-between items-baseline px-1">
+            <span className="text-[10px] uppercase tracking-widest text-[#82a43a] font-bold">
+              SYSTEM INITIALIZING
+            </span>
+            <span className="text-4xl sm:text-5xl font-black font-mono tracking-tighter text-white drop-shadow-[0_0_25px_rgba(130,164,58,0.6)]">
+              {progress.toString().padStart(3, '0')}<span className="text-base sm:text-lg text-[#82a43a] font-normal">%</span>
+            </span>
+          </div>
+
+          {/* Glowing Segmented Progress Bar */}
+          <div className="w-full h-2 rounded-full bg-zinc-900 border border-white/10 p-0.5 overflow-hidden relative shadow-inner">
+            <motion.div 
+              className="h-full rounded-full bg-gradient-to-r from-[#82a43a] via-[#a8d348] to-[#82a43a] shadow-[0_0_15px_rgba(130,164,58,0.8)] relative"
+              style={{ width: `${progress}%` }}
+              transition={{ ease: 'easeOut', duration: 0.1 }}
+            >
+              <div className="absolute right-0 top-0 bottom-0 w-3 bg-white blur-[2px] opacity-90" />
+            </motion.div>
+          </div>
+
+          {/* Dynamic Status Ticker */}
+          <div className="h-6 flex items-center justify-center">
+            <motion.p 
+              key={statusText}
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-[11px] sm:text-xs text-white/70 tracking-widest uppercase truncate font-mono flex items-center gap-2"
+            >
+              <span className="text-[#82a43a] font-black">›</span>
+              <span>{statusText}</span>
+            </motion.p>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Bottom Telemetry Footer */}
+      <div className="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-2 text-[9px] sm:text-[10px] text-white/40 tracking-wider">
+        <div className="flex items-center gap-4">
+          <span>PORTFOLIO_ID: VRK_2026</span>
+          <span className="hidden sm:inline">•</span>
+          <span className="hidden sm:inline">LTIMINDTREE ENGINEER</span>
+          <span className="hidden sm:inline">•</span>
+          <span className="hidden sm:inline">PATENT HOLDER</span>
+        </div>
+        <div className="flex items-center gap-2 text-[#82a43a]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#82a43a]" />
+          <span>PRODUCTION READY</span>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+// ==========================================
 // SUB-COMPONENTS
 // ==========================================
 
@@ -621,9 +803,21 @@ export default function App() {
   });
 
   // State
+  const [isLoading, setIsLoading] = useState(true);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPatent, setCopiedPatent] = useState(false);
   const [activeProjectTab, setActiveProjectTab] = useState('All');
+
+  useEffect(() => {
+    if (isLoading) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isLoading]);
   
   // Modals
   const [isPatentPdfModalOpen, setIsPatentPdfModalOpen] = useState(false);
@@ -734,7 +928,14 @@ export default function App() {
     : PROJECTS.filter(p => p.category === activeProjectTab);
 
   return (
-    <div className="relative min-h-screen bg-black text-white selection:bg-[#82a43a] selection:text-black overflow-x-hidden font-sans">
+    <>
+      <AnimatePresence mode="wait">
+        {isLoading && (
+          <PortfolioLoader onComplete={() => setIsLoading(false)} />
+        )}
+      </AnimatePresence>
+
+      <div className="relative min-h-screen bg-black text-white selection:bg-[#82a43a] selection:text-black overflow-x-hidden font-sans">
       {/* Background Lighting */}
       <div className="fixed top-[-10%] left-[-10%] w-[550px] h-[550px] bg-[#82a43a]/12 rounded-full blur-[140px] pointer-events-none -z-10" />
       <div className="fixed bottom-[-10%] right-[-10%] w-[650px] h-[650px] bg-[#82a43a]/8 rounded-full blur-[160px] pointer-events-none -z-10" />
@@ -2208,5 +2409,6 @@ export default function App() {
       </AnimatePresence>
 
     </div>
+    </>
   );
 }
