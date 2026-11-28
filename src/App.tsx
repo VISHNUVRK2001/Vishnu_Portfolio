@@ -168,7 +168,7 @@ const PROJECTS = [
     number: '05',
     title: 'Airline Management System',
     category: 'Full Stack Systems',
-    timeline: 'FEB 2026 - MAR 2026',
+    timeline: 'Live Production',
     problem: 'Manual flight booking, class selection, and disconnected ticket distribution cause reservation friction and operational delays.',
     solution: 'End-to-end flight booking platform supporting real-time seat queries, multi-tier seat selection, add-on meals, and automated digital ticketing.',
     process: 'Implemented admin flight schedules, OTP email verification via Nodemailer, AWS S3 cloud ticket archival, and automated PDF boarding passes with verifiable QR codes.',
@@ -176,7 +176,8 @@ const PROJECTS = [
     logo: 'AM',
     logoBg: '#3b82f6',
     role: 'Full Stack Engineer',
-    liveUrl: null,
+    liveUrl: 'https://skyhigh-airline-booking.onrender.com/',
+    highlight: true,
   },
   {
     id: 'codegen',
