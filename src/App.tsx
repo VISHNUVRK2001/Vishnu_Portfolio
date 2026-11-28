@@ -101,7 +101,7 @@ const PROJECTS = [
     number: '01',
     title: 'CardioVision.AI',
     category: 'AI & Computer Vision',
-    timeline: 'MAR 2025 - APR 2025',
+    timeline: 'Live Production',
     problem: 'Detecting subtle angiogram blockages in MRI and fluoroscopic scans for early diagnosis is prone to human oversight.',
     solution: 'AI-based diagnostic engine utilizing Vision Transformers (ViT) and deep learning to detect, segment, and classify arterial blockage severity with clinical precision.',
     process: 'Fine-tuned ViT (16x16 patch size, 12 layers, 12 attention heads), Flask REST API for real-time inference, and location-based medical recommendation system.',
@@ -112,7 +112,7 @@ const PROJECTS = [
     patentLinked: true,
     researchLinked: true,
     highlight: true,
-    liveUrl: null,
+    liveUrl: 'https://cardiovisionai.onrender.com',
   },
   {
     id: 'pawmart',
@@ -1437,6 +1437,13 @@ export default function App() {
 
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a
+                    href="https://cardiovisionai.onrender.com"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#82a43a] hover:bg-[#749633] text-black font-black text-xs font-mono shadow-[0_0_20px_rgba(130,164,58,0.45)] hover:shadow-[0_0_30px_rgba(130,164,58,0.7)] transition-all cursor-pointer"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Live App Preview
+                  </a>
+                  <a
                     href={RESEARCH_DETAILS.paperPdfUrl}
                     className="btn-ref-solid inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono cursor-pointer"
                   >
@@ -1715,28 +1722,49 @@ export default function App() {
 
                   <div className="pt-8 relative z-10">
                     {project.liveUrl ? (
-                      /* LIVE PREVIEW BUTTON */
-                      <motion.a
-                        href={project.liveUrl}
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        className="group/btn relative inline-flex items-center justify-between gap-4 w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-[#82a43a] via-[#749633] to-[#82a43a] text-white font-black text-xs uppercase tracking-widest border border-[#a8cf4e]/60 shadow-[0_0_20px_rgba(130,164,58,0.45)] hover:shadow-[0_0_40px_rgba(130,164,58,0.85)] transition-all duration-300 overflow-hidden animate-attention-pulse cursor-pointer"
-                      >
-                        <div className="absolute inset-0 w-2/3 h-full bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none animate-shimmer-sweep" />
-                        <div className="absolute -inset-1 bg-gradient-to-r from-[#82a43a] to-[#99c43d] opacity-40 blur-md group-hover/btn:opacity-75 transition-opacity pointer-events-none" />
+                      <div className="space-y-3">
+                        {/* LIVE PREVIEW BUTTON */}
+                        <motion.a
+                          href={project.liveUrl}
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.97 }}
+                          className="group/btn relative inline-flex items-center justify-between gap-4 w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-[#82a43a] via-[#749633] to-[#82a43a] text-white font-black text-xs uppercase tracking-widest border border-[#a8cf4e]/60 shadow-[0_0_20px_rgba(130,164,58,0.45)] hover:shadow-[0_0_40px_rgba(130,164,58,0.85)] transition-all duration-300 overflow-hidden animate-attention-pulse cursor-pointer"
+                        >
+                          <div className="absolute inset-0 w-2/3 h-full bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none animate-shimmer-sweep" />
+                          <div className="absolute -inset-1 bg-gradient-to-r from-[#82a43a] to-[#99c43d] opacity-40 blur-md group-hover/btn:opacity-75 transition-opacity pointer-events-none" />
 
-                        <span className="relative flex items-center gap-3 z-10">
-                          <span className="relative flex h-3 w-3">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
-                            <span className="relative inline-flex rounded-full h-3 w-3 bg-white shadow-[0_0_10px_#ffffff]" />
+                          <span className="relative flex items-center gap-3 z-10">
+                            <span className="relative flex h-3 w-3">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-85" />
+                              <span className="relative inline-flex rounded-full h-3 w-3 bg-white shadow-[0_0_10px_#ffffff]" />
+                            </span>
+                            <span className="tracking-[0.2em] drop-shadow-sm">LIVE PREVIEW AVAILABLE</span>
                           </span>
-                          <span className="tracking-[0.2em] drop-shadow-sm">LIVE PREVIEW AVAILABLE</span>
-                        </span>
 
-                        <span className="relative z-10 flex items-center justify-center w-7 h-7 rounded-lg bg-black/25 border border-white/20 group-hover/btn:bg-black/40 group-hover/btn:border-white/40 transition-colors">
-                          <ExternalLink className="w-4 h-4 text-white transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                        </span>
-                      </motion.a>
+                          <span className="relative z-10 flex items-center justify-center w-7 h-7 rounded-lg bg-black/25 border border-white/20 group-hover/btn:bg-black/40 group-hover/btn:border-white/40 transition-colors">
+                            <ExternalLink className="w-4 h-4 text-white transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          </span>
+                        </motion.a>
+
+                        {project.id === 'cardiovision' && (
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            <a 
+                              href="#patent" 
+                              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#82a43a]/15 hover:bg-[#82a43a]/30 border border-[#82a43a]/40 text-xs font-mono text-[#82a43a] transition-colors"
+                            >
+                              <Award className="w-3.5 h-3.5" />
+                              <span>View Indian Patent</span>
+                            </a>
+                            <a 
+                              href="#research" 
+                              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-white/80 transition-colors"
+                            >
+                              <BookOpen className="w-3.5 h-3.5 text-[#82a43a]" />
+                              <span>Read Research Paper</span>
+                            </a>
+                          </div>
+                        )}
+                      </div>
                     ) : project.githubUrl ? (
                       /* GITHUB REPOSITORY REDIRECT BUTTON */
                       <motion.a
