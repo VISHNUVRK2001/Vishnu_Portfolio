@@ -135,15 +135,17 @@ const PROJECTS = [
     number: '03',
     title: 'HoloCast',
     category: 'AI & Computer Vision',
-    timeline: 'JAN 2025 - FEB 2025',
+    timeline: 'Colab Notebook // Wav2Lip',
     problem: 'Digital communication platforms lack engaging, human-like video responses generated on-the-fly from plain text.',
     solution: 'AI system converting arbitrary text into realistic, emotion-aware talking-head video broadcasts with frame-accurate lip synchronization.',
-    process: 'Employed Wave2Lip deep neural networks for accurate lip-syncing, Coqui TTS for expressive speech synthesis, deployed via Flask with an interactive Streamlit UI.',
-    tech: ['Python', 'Wave2Lip', 'Coqui TTS', 'PyTorch', 'Flask', 'Streamlit', 'OpenCV'],
+    process: 'Employed Wav2Lip deep neural networks for accurate lip-syncing and Coqui TTS for expressive speech synthesis, configured for interactive execution via Google Colab notebook.',
+    tech: ['Python', 'Wav2Lip', 'Google Colab', 'Coqui TTS', 'PyTorch', 'Streamlit', 'OpenCV'],
     logo: 'HC',
     logoBg: '#22c55e',
     role: 'Generative AI Developer',
     liveUrl: null,
+    githubUrl: 'https://github.com/VISHNUVRK2001/Wav2Lip',
+    highlight: true,
   },
   {
     id: 'research-collab',
@@ -181,15 +183,17 @@ const PROJECTS = [
     number: '06',
     title: 'CodeGen CLI',
     category: 'Developer Tools',
-    timeline: 'OCT 2025 - NOV 2025',
+    timeline: 'Published NPM Package',
     problem: 'Repetitive boilerplate generation, project bootstrapping, and terminal context-switching slow down software delivery.',
     solution: 'AI-powered terminal assistant generating clean production code, scaffolding project directories, and executing dev workflows from natural language prompts.',
-    process: 'Integrated Google AI Studio Gemini API with Python for prompt parsing and automated file creation. Published globally as an npm CLI tool.',
-    tech: ['Python', 'Google AI Studio API', 'Generative AI', 'npm', 'Node.js CLI'],
+    process: 'Integrated Google AI Studio Gemini API with Node.js & Python for natural language prompt parsing and automated code scaffolding. Published globally as an npm CLI developer tool.',
+    tech: ['NPM Package', 'Node.js CLI', 'Python', 'Google AI Studio API', 'Generative AI'],
     logo: 'CG',
     logoBg: '#a855f7',
     role: 'Tooling Creator',
     liveUrl: null,
+    githubUrl: 'https://github.com/VISHNUVRK2001/AI-CODEGEN-CLI',
+    highlight: true,
   },
   {
     id: 'mask-detection',
@@ -1663,6 +1667,12 @@ export default function App() {
                             LIVE DEPLOYMENT
                           </span>
                         )}
+                        {project.githubUrl && (
+                          <span className="px-2 py-0.5 rounded bg-[#82a43a]/20 border border-[#82a43a]/40 text-[9px] font-mono text-[#82a43a] font-bold flex items-center gap-1.5">
+                            <Github className="w-3 h-3 text-[#82a43a]" />
+                            {project.id === 'holocast' ? 'GOOGLE COLAB' : 'NPM PACKAGE'}
+                          </span>
+                        )}
                         {project.patentLinked && (
                           <span className="px-2 py-0.5 rounded bg-[#82a43a]/20 border border-[#82a43a]/40 text-[9px] font-mono text-[#82a43a]">
                             PATENTED
@@ -1724,6 +1734,32 @@ export default function App() {
 
                         <span className="relative z-10 flex items-center justify-center w-7 h-7 rounded-lg bg-black/25 border border-white/20 group-hover/btn:bg-black/40 group-hover/btn:border-white/40 transition-colors">
                           <ExternalLink className="w-4 h-4 text-white transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                        </span>
+                      </motion.a>
+                    ) : project.githubUrl ? (
+                      /* GITHUB REPOSITORY REDIRECT BUTTON */
+                      <motion.a
+                        href={project.githubUrl}
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="group/btn relative inline-flex items-center justify-between gap-4 w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-zinc-950 via-zinc-900 to-zinc-950 text-white font-black text-xs uppercase tracking-widest border border-[#82a43a]/60 shadow-[0_0_20px_rgba(130,164,58,0.3)] hover:shadow-[0_0_35px_rgba(130,164,58,0.7)] hover:border-[#82a43a] transition-all duration-300 overflow-hidden animate-attention-pulse cursor-pointer"
+                      >
+                        <div className="absolute inset-0 w-2/3 h-full bg-gradient-to-r from-transparent via-[#82a43a]/20 to-transparent pointer-events-none animate-shimmer-sweep" />
+                        <div className="absolute -inset-1 bg-gradient-to-r from-[#82a43a]/30 to-[#99c43d]/30 opacity-30 blur-md group-hover/btn:opacity-60 transition-opacity pointer-events-none" />
+
+                        <span className="relative flex items-center gap-3 z-10">
+                          <span className="relative flex h-3 w-3">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#82a43a] opacity-85" />
+                            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#82a43a] shadow-[0_0_10px_#82a43a]" />
+                          </span>
+                          <span className="tracking-[0.2em] drop-shadow-sm text-white group-hover/btn:text-[#82a43a] transition-colors flex items-center gap-2">
+                            <Github className="w-4 h-4 text-[#82a43a]" />
+                            {project.id === 'holocast' ? 'VIEW COLAB REPOSITORY' : 'VIEW NPM CLI REPOSITORY'}
+                          </span>
+                        </span>
+
+                        <span className="relative z-10 flex items-center justify-center w-7 h-7 rounded-lg bg-black/40 border border-white/20 group-hover/btn:bg-[#82a43a] group-hover/btn:border-[#82a43a] transition-colors">
+                          <ExternalLink className="w-4 h-4 text-white group-hover/btn:text-black transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                         </span>
                       </motion.a>
                     ) : project.id === 'cardiovision' ? (
