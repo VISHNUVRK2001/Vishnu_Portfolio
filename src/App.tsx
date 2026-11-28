@@ -646,7 +646,7 @@ const Nav = () => {
     <nav className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
       isScrolled 
         ? 'py-3.5 px-4 sm:px-8 lg:px-12 bg-black/85 backdrop-blur-md border-b border-white/5' 
-        : 'py-5 lg:py-8 px-4 sm:px-8 lg:px-12 bg-transparent'
+        : 'py-4 sm:py-5 lg:py-8 px-4 sm:px-8 lg:px-12 bg-gradient-to-b from-black/90 via-black/40 to-transparent lg:bg-transparent'
     }`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-6 xl:gap-10">
         <a href="#" className="flex items-center gap-3 group shrink-0 mr-4 lg:mr-8 xl:mr-12">
@@ -960,7 +960,7 @@ export default function App() {
             1. HERO SECTION
             ========================================== */}
         <section id="home" className="min-h-screen flex flex-col lg:flex-row relative">
-          <div className="w-full lg:w-3/5 p-6 sm:p-10 md:p-16 lg:p-20 xl:p-28 flex flex-col justify-center min-h-[50vh] lg:min-h-screen pt-28 lg:pt-32">
+          <div className="w-full lg:w-3/5 p-6 sm:p-10 md:p-16 lg:p-20 xl:p-28 flex flex-col justify-center min-h-[50vh] lg:min-h-screen pt-10 sm:pt-14 lg:pt-32">
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
@@ -1051,10 +1051,10 @@ export default function App() {
           </div>
 
           <div className="w-full lg:w-2/5 h-[50vh] sm:h-[60vh] lg:h-screen lg:sticky lg:top-0 order-first lg:order-last bg-zinc-950 overflow-hidden group border-b lg:border-l border-white/10 relative">
-            <div className="absolute top-6 left-6 z-20 pointer-events-none font-mono text-[9px] text-white/50 tracking-widest flex items-center gap-1">
-              <span className="text-[#82a43a] font-bold">+</span> CAM_01 // VISHNU_RADHAKRISHNAN
+            <div className="absolute top-[84px] sm:top-24 lg:top-6 left-4 sm:left-6 z-20 pointer-events-none font-mono text-[9px] text-white/50 tracking-widest flex items-center gap-1">
+              <span className="text-[#82a43a] font-bold">+</span> CAM_01 // <span className="inline sm:hidden">VISHNU_RK</span><span className="hidden sm:inline">VISHNU_RADHAKRISHNAN</span>
             </div>
-            <div className="absolute top-6 right-6 z-20 pointer-events-none font-mono text-[9px] text-[#82a43a] tracking-widest border border-[#82a43a]/40 bg-black/60 backdrop-blur px-2.5 py-1 rounded">
+            <div className="absolute top-[84px] sm:top-24 lg:top-6 right-4 sm:right-6 z-20 pointer-events-none font-mono text-[9px] text-[#82a43a] tracking-widest border border-[#82a43a]/40 bg-black/60 backdrop-blur px-2.5 py-1 rounded">
               LTM_ENGINEER // DEV
             </div>
             <div className="absolute bottom-6 left-6 z-20 pointer-events-none font-mono text-[9px] text-white/50 tracking-widest">
