@@ -683,8 +683,6 @@ const Nav = () => {
             </a>
             <a 
               href="https://github.com/VISHNUVRK2001" 
-              target="_blank" 
-              rel="noreferrer" 
               className="p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/5 transition-all"
               aria-label="GitHub"
             >
@@ -692,8 +690,6 @@ const Nav = () => {
             </a>
             <a 
               href="https://www.linkedin.com/in/vishnurk01/" 
-              target="_blank" 
-              rel="noreferrer" 
               className="p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/5 transition-all"
               aria-label="LinkedIn"
             >
@@ -769,17 +765,15 @@ const Nav = () => {
                 </a>
                 <a 
                   href="https://github.com/VISHNUVRK2001" 
-                  target="_blank" 
-                  rel="noreferrer" 
                   className="p-3 rounded-xl bg-zinc-900 border border-white/10 text-white hover:text-[#82a43a]"
+                  aria-label="GitHub"
                 >
                   <Github className="w-5 h-5" />
                 </a>
                 <a 
                   href="https://www.linkedin.com/in/vishnurk01/" 
-                  target="_blank" 
-                  rel="noreferrer" 
                   className="p-3 rounded-xl bg-zinc-900 border border-white/10 text-white hover:text-[#82a43a]"
+                  aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5" />
                 </a>
@@ -1168,12 +1162,10 @@ export default function App() {
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
                     href={PATENT_DETAILS.pdfUrl}
-                    target="_blank"
-                    rel="noreferrer"
                     className="btn-ref-solid inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono cursor-pointer"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    Open Gazette PDF in New Tab
+                    Open Gazette PDF
                   </a>
                   <a
                     href={PATENT_DETAILS.pdfUrl}
@@ -1213,10 +1205,8 @@ export default function App() {
                     <div className="flex items-center gap-2">
                       <a 
                         href={PATENT_DETAILS.pdfUrl}
-                        target="_blank" 
-                        rel="noreferrer"
                         className="p-1.5 rounded hover:bg-white/10 text-white/70 hover:text-white"
-                        title="Open in new tab"
+                        title="Open PDF"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -1244,8 +1234,6 @@ export default function App() {
                     <span className="text-white/60">Official Gazette PDF (152 KB)</span>
                     <a 
                       href={PATENT_DETAILS.pdfUrl} 
-                      target="_blank" 
-                      rel="noreferrer" 
                       className="text-[#82a43a] font-bold underline"
                     >
                       Open PDF
@@ -1408,10 +1396,8 @@ export default function App() {
                     <div className="flex items-center gap-2">
                       <a 
                         href={RESEARCH_DETAILS.paperPdfUrl}
-                        target="_blank" 
-                        rel="noreferrer"
                         className="p-1.5 rounded hover:bg-white/10 text-white/70 hover:text-white"
-                        title="Open in new tab"
+                        title="Open PDF"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -1437,8 +1423,6 @@ export default function App() {
                     <span className="text-white/60">Manuscript PDF (147 KB)</span>
                     <a 
                       href={RESEARCH_DETAILS.paperPdfUrl} 
-                      target="_blank" 
-                      rel="noreferrer" 
                       className="text-[#82a43a] font-bold underline"
                     >
                       Open PDF
@@ -1449,12 +1433,10 @@ export default function App() {
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a
                     href={RESEARCH_DETAILS.paperPdfUrl}
-                    target="_blank"
-                    rel="noreferrer"
                     className="btn-ref-solid inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono cursor-pointer"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    Read Full Paper in New Tab
+                    Read Full Paper
                   </a>
                   <a
                     href={RESEARCH_DETAILS.paperPdfUrl}
@@ -2066,8 +2048,6 @@ export default function App() {
                       {submitStatus.mailToUrl && (
                         <a
                           href={submitStatus.mailToUrl}
-                          target="_blank"
-                          rel="noreferrer"
                           className="btn-ref-solid inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono cursor-pointer"
                         >
                           <Mail className="w-3.5 h-3.5" />
@@ -2077,8 +2057,6 @@ export default function App() {
                       {submitStatus.whatsappUrl && (
                         <a
                           href={submitStatus.whatsappUrl}
-                          target="_blank"
-                          rel="noreferrer"
                           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-black font-bold text-xs font-mono cursor-pointer transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)]"
                         >
                           <Phone className="w-3.5 h-3.5" />
@@ -2114,8 +2092,6 @@ export default function App() {
                     {submitStatus.mailToUrl && (
                       <a
                         href={submitStatus.mailToUrl}
-                        target="_blank"
-                        rel="noreferrer"
                         className="btn-ref-solid inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono cursor-pointer"
                       >
                         <Mail className="w-3.5 h-3.5" />
@@ -2125,8 +2101,6 @@ export default function App() {
                     {submitStatus.whatsappUrl && (
                       <a
                         href={submitStatus.whatsappUrl}
-                        target="_blank"
-                        rel="noreferrer"
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-black font-bold text-xs font-mono cursor-pointer transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)]"
                       >
                         <Phone className="w-3.5 h-3.5" />
@@ -2217,8 +2191,6 @@ export default function App() {
         <div className="flex justify-center gap-4">
           <a 
             href="https://github.com/VISHNUVRK2001" 
-            target="_blank" 
-            rel="noreferrer" 
             aria-label="GitHub"
             className="p-3 rounded-xl bg-zinc-950 border border-white/10 text-white/60 hover:text-white hover:border-[#82a43a] hover:bg-[#82a43a]/10 transition-all"
           >
@@ -2226,8 +2198,6 @@ export default function App() {
           </a>
           <a 
             href="https://www.linkedin.com/in/vishnurk01/" 
-            target="_blank" 
-            rel="noreferrer" 
             aria-label="LinkedIn"
             className="p-3 rounded-xl bg-zinc-950 border border-white/10 text-white/60 hover:text-white hover:border-[#82a43a] hover:bg-[#82a43a]/10 transition-all"
           >
@@ -2286,11 +2256,9 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <a
                     href={PATENT_DETAILS.pdfUrl}
-                    target="_blank"
-                    rel="noreferrer"
                     className="btn-ref-solid px-3 py-1.5 rounded-lg text-xs font-mono"
                   >
-                    Open New Tab
+                    Open PDF
                   </a>
                   <button 
                     onClick={() => setIsPatentPdfModalOpen(false)}
@@ -2337,11 +2305,9 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <a
                     href={RESEARCH_DETAILS.paperPdfUrl}
-                    target="_blank"
-                    rel="noreferrer"
                     className="btn-ref-solid px-3 py-1.5 rounded-lg text-xs font-mono"
                   >
-                    Open New Tab
+                    Open PDF
                   </a>
                   <button 
                     onClick={() => setIsResearchPdfModalOpen(false)}
