@@ -642,20 +642,20 @@ const Nav = () => {
         ? 'py-3.5 px-4 sm:px-8 lg:px-12 bg-black/85 backdrop-blur-md border-b border-white/5' 
         : 'py-5 lg:py-8 px-4 sm:px-8 lg:px-12 bg-transparent'
     }`}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <a href="#" className="flex items-center gap-3 group">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-6 xl:gap-10">
+        <a href="#" className="flex items-center gap-3 group shrink-0 mr-4 lg:mr-8 xl:mr-12">
           <span className="text-xl sm:text-2xl font-black uppercase tracking-tighter text-white group-hover:text-[#82a43a] transition-colors">
             VISHNU<span className="text-[#82a43a] font-light">.</span>RK
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#82a43a]/10 border border-[#82a43a]/30 text-[9px] font-mono tracking-wider text-[#82a43a]">
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#82a43a]/10 border border-[#82a43a]/30 text-[9px] font-mono tracking-wider text-[#82a43a] ml-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#82a43a] animate-pulse" />
             PATENT HOLDER // LTM
           </span>
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-7">
-          <div className="flex items-center gap-5 xl:gap-6">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-7 shrink-0">
+          <div className="flex items-center gap-3.5 xl:gap-5">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
