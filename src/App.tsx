@@ -1336,8 +1336,6 @@ export default function App() {
 
               <motion.a
                 href="https://reactapp-chi-pink.vercel.app/login"
-                target="_blank"
-                rel="noopener noreferrer"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 className="group/btn relative inline-flex items-center justify-between gap-4 w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-[#82a43a] via-[#749633] to-[#82a43a] text-white font-black text-xs uppercase tracking-widest border border-[#a8cf4e]/60 shadow-[0_0_20px_rgba(130,164,58,0.45)] hover:shadow-[0_0_40px_rgba(130,164,58,0.85)] transition-all duration-300 overflow-hidden animate-attention-pulse cursor-pointer shrink-0"
@@ -1558,11 +1556,9 @@ export default function App() {
 
                   <div className="pt-8 relative z-10">
                     {project.liveUrl ? (
-                      /* PAWMART LIVE PREVIEW BUTTON */
+                      /* LIVE PREVIEW BUTTON */
                       <motion.a
                         href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.97 }}
                         className="group/btn relative inline-flex items-center justify-between gap-4 w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-[#82a43a] via-[#749633] to-[#82a43a] text-white font-black text-xs uppercase tracking-widest border border-[#a8cf4e]/60 shadow-[0_0_20px_rgba(130,164,58,0.45)] hover:shadow-[0_0_40px_rgba(130,164,58,0.85)] transition-all duration-300 overflow-hidden animate-attention-pulse cursor-pointer"
